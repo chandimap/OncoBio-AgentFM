@@ -1,0 +1,840 @@
+{
+  "clinical_eligibility": null,
+  "code": "01aebd0afa1f91bd119c3035aed907e62bc95cfab2ea03b48aec32f4e8b382f8",
+  "config": "8d0b7ff483d6f008e716d8cfcde0b736b9160fdbf92528a0d4b7fdd34cb6e57d",
+  "experiments": {
+    "A": {
+      "checks": [
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            -1124.0,
+            -1224.0,
+            -1424.0,
+            -1224.0,
+            -1124.0,
+            -924.0,
+            -824.0,
+            -624.0,
+            -824.0,
+            -924.0
+          ],
+          "measure": "HU probes",
+          "observed": [
+            -1124.0,
+            -1224.0,
+            -1424.0,
+            -1224.0,
+            -1124.0,
+            -924.0,
+            -824.0,
+            -624.0,
+            -824.0,
+            -924.0
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 0,
+          "measure": "max HU error",
+          "observed": 0.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "ct_acquisition_conflict",
+          "measure": "conflicting CT time",
+          "observed": "ct_acquisition_conflict",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            -1023.0,
+            -1020.0,
+            -1012.0,
+            -1016.0,
+            -1019.0
+          ],
+          "measure": "order HU",
+          "observed": [
+            -1023.0,
+            -1020.0,
+            -1012.0,
+            -1016.0,
+            -1019.0
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "unsupported_or_incomplete_dicom",
+          "measure": "missing slope",
+          "observed": "unsupported_or_incomplete_dicom",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "stored_dicom_required",
+          "measure": "repeat HU",
+          "observed": "stored_dicom_required",
+          "pass": true
+        }
+      ],
+      "design": "Reversed signed and unsigned native planes with five rescale maps",
+      "question": "Are HU recovered once?",
+      "result": "supported_on_fixture",
+      "threat": "Wrong signedness, double scaling or missing metadata"
+    },
+    "B": {
+      "checks": [
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 0,
+          "measure": "landmark mm",
+          "observed": 0.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            0,
+            1
+          ],
+          "measure": "binary labels",
+          "observed": [
+            0,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 0,
+          "expected": 1,
+          "measure": "crop coverage",
+          "observed": 1.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "repeat crop",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "irregular_grid",
+          "measure": "lateral drift",
+          "observed": "irregular_grid",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 27,
+          "measure": "before voxels",
+          "observed": 27,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 162,
+          "measure": "before volume mm3",
+          "observed": 162.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            6.0,
+            3.0,
+            9.0
+          ],
+          "measure": "before extent mm",
+          "observed": [
+            6.0,
+            3.0,
+            9.0
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 0,
+          "measure": "before centroid error mm",
+          "observed": 0.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 162,
+          "measure": "after voxels",
+          "observed": 162,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 162,
+          "measure": "after volume mm3",
+          "observed": 162.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            6.0,
+            3.0,
+            9.0
+          ],
+          "measure": "after extent mm",
+          "observed": [
+            6.0,
+            3.0,
+            9.0
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 0,
+          "measure": "after centroid error mm",
+          "observed": 0.0,
+          "pass": true
+        }
+      ],
+      "design": "Rotated 1 by 2 by 3 mm voxels, binary cuboid, 1 mm refinement and margin",
+      "question": "Do physical locations and label support survive?",
+      "result": "supported_on_fixture",
+      "threat": "Axis swap, affine loss and target truncation"
+    },
+    "C": {
+      "checks": [
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 70000000,
+          "measure": "reference Bq",
+          "observed": 70000000.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "frame_decay_conflict",
+          "measure": "wrong frame factor",
+          "observed": "frame_decay_conflict",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "unsupported_or_incomplete_dicom",
+          "measure": "missing frame time",
+          "observed": "unsupported_or_incomplete_dicom",
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 4,
+          "measure": "SUVbw g/mL",
+          "observed": 4.0,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 4,
+          "measure": "GML g/mL",
+          "observed": 4.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "unsupported_pet_units",
+          "measure": "counts",
+          "observed": "unsupported_pet_units",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "unsupported_or_incomplete_dicom",
+          "measure": "missing weight",
+          "observed": "unsupported_or_incomplete_dicom",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "pet_reference_ambiguous",
+          "measure": "timing conflict",
+          "observed": "pet_reference_ambiguous",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "invalid_positive_quantity",
+          "measure": "zero mass",
+          "observed": "invalid_positive_quantity",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "stored_dicom_required",
+          "measure": "repeat SUV",
+          "observed": "stored_dicom_required",
+          "pass": true
+        }
+      ],
+      "design": "One half-life across midnight, 140 MBq, 70 kg, 4000 Bq/mL",
+      "question": "Do activity and explicit BW produce the analytic peak?",
+      "result": "supported_on_fixture",
+      "threat": "Decay, unit or duplicate normalization error"
+    },
+    "D": {
+      "checks": [
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 1,
+          "measure": "before mm",
+          "observed": 1.0,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 0,
+          "measure": "after mm",
+          "observed": 0.0,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-07,
+          "expected": 0.8888888888888888,
+          "measure": "before coverage",
+          "observed": 0.8888888888888888,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-07,
+          "expected": 1,
+          "measure": "after coverage",
+          "observed": 1.0,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 4,
+          "measure": "native peak",
+          "observed": 4.0,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-07,
+          "expected": 0.8888888888888888,
+          "measure": "half-cell support",
+          "observed": 0.8888888888888888,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "unassessed",
+          "measure": "technical alignment",
+          "observed": "unassessed",
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 4,
+          "measure": "aligned peak",
+          "observed": 4.0,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-05,
+          "expected": 2,
+          "measure": "half-cell peak",
+          "observed": 2.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "no_supported_overlap",
+          "measure": "nonoverlap",
+          "observed": "no_supported_overlap",
+          "pass": true
+        }
+      ],
+      "design": "Compare zero, half and full correction of a 1 mm shift",
+      "question": "Does explicit physical mapping restore correspondence?",
+      "result": "supported_on_fixture",
+      "threat": "Equal shapes conceal an offset"
+    },
+    "E": {
+      "checks": [
+        {
+          "absolute_error": 0.0,
+          "atol": 0,
+          "expected": 60,
+          "measure": "age mean years",
+          "observed": 60.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            6.0,
+            -4.2
+          ],
+          "measure": "held-out decades",
+          "observed": [
+            6.0,
+            -4.2
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            [
+              "stage_IV",
+              "ecog_0"
+            ],
+            [
+              "stage_IV",
+              "ecog_0"
+            ]
+          ],
+          "measure": "unseen category flags",
+          "observed": [
+            [
+              "stage_IV",
+              "ecog_0"
+            ],
+            [
+              "stage_IV",
+              "ecog_0"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "unchanged fit",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "nontraining_patient",
+          "measure": "unauthorized fit",
+          "observed": "nontraining_patient",
+          "pass": true
+        }
+      ],
+      "design": "Training ages 40,60,80 and held-out ages 120,18 with unseen stage IV and ECOG zero",
+      "question": "Do held-out clinical extremes affect the fit?",
+      "result": "supported_on_fixture",
+      "threat": "Global centering, vocabulary drift or mixed partitions"
+    },
+    "F": {
+      "checks": [
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 64,
+          "measure": "gene count",
+          "observed": 64,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 64,
+          "measure": "wide retained",
+          "observed": 64,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 1,
+          "measure": "wide rank",
+          "observed": 1,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-10,
+          "expected": 422.9420764123617,
+          "measure": "wide singular value",
+          "observed": 422.9420764123617,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            0,
+            1
+          ],
+          "measure": "retained",
+          "observed": [
+            0,
+            1
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 61,
+          "measure": "constant removed",
+          "observed": 61,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 1,
+          "measure": "missing removed",
+          "observed": 1,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            "GENE-00",
+            "GENE-01"
+          ],
+          "measure": "retained names",
+          "observed": [
+            "GENE-00",
+            "GENE-01"
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            1.0,
+            2.0
+          ],
+          "measure": "training means",
+          "observed": [
+            1.0,
+            2.0
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": 5.551115123125783e-17,
+          "atol": 1e-10,
+          "expected": 0,
+          "measure": "loading max error",
+          "observed": 5.551115123125783e-17,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "held labels changed",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 1,
+          "measure": "rank",
+          "observed": 1,
+          "pass": true
+        },
+        {
+          "absolute_error": 4.440892098500626e-16,
+          "atol": 1e-10,
+          "expected": 3.1622776601683795,
+          "measure": "singular value",
+          "observed": 3.162277660168379,
+          "pass": true
+        },
+        {
+          "absolute_error": 0.0,
+          "atol": 1e-10,
+          "expected": 0,
+          "measure": "score max error",
+          "observed": 0.0,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "both held-out scores changed",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "expression invariant",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "held-out review changed",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "outcome invariant",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "gene_or_patient_mismatch",
+          "measure": "renamed gene",
+          "observed": "gene_or_patient_mismatch",
+          "pass": true
+        }
+      ],
+      "design": "Three training rows, 64 genes, separate held-out expression and outcome edits",
+      "question": "Are feature order, rank and loadings training-only?",
+      "result": "supported_on_fixture",
+      "threat": "Combined-partition feature filtering or outcome dependence"
+    },
+    "G": {
+      "checks": [
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": 4,
+          "measure": "complete",
+          "observed": 4,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "alignment_document_required",
+          "measure": "missing assessment",
+          "observed": "alignment_document_required",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            "clinical",
+            "ct",
+            "rna"
+          ],
+          "measure": "retained after withholding",
+          "observed": [
+            "clinical",
+            "ct",
+            "rna"
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "unusable",
+          "measure": "unusable ECOG",
+          "observed": "unusable",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": [
+            "clinical",
+            "ct"
+          ],
+          "measure": "retained without optional",
+          "observed": [
+            "clinical",
+            "ct"
+          ],
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "measured zero",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": false,
+          "measure": "missing gene",
+          "observed": false,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "unknown",
+          "measure": "unknown ECOG",
+          "observed": "unknown",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "anatomy_review_required",
+          "measure": "invalid pair",
+          "observed": "anatomy_review_required",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "prohibited",
+          "measure": "RNA at baseline",
+          "observed": "prohibited",
+          "pass": true
+        }
+      ],
+      "design": "Zero, NA, absent PET/RNA, unknown ECOG, unreviewed alignment and primary RNA",
+      "question": "Are zero, unavailable and prohibited evidence distinct?",
+      "result": "supported_on_fixture",
+      "threat": "Implicit complete-case filtering or zero fill"
+    },
+    "H": {
+      "checks": [
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "fit identity",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "state_not_reproduced",
+          "measure": "rehashed altered mean",
+          "observed": "state_not_reproduced",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "manifest and QC",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "all tensor bytes",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": true,
+          "measure": "complete hash",
+          "observed": true,
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "pixel_snapshot_changed",
+          "measure": "pixel edit",
+          "observed": "pixel_snapshot_changed",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "preprocessing_policy_changed",
+          "measure": "config edit",
+          "observed": "preprocessing_policy_changed",
+          "pass": true
+        },
+        {
+          "absolute_error": null,
+          "atol": null,
+          "expected": "state_digest",
+          "measure": "state edit",
+          "observed": "state_digest",
+          "pass": true
+        }
+      ],
+      "design": "New source tree, fresh fit, canonical JSON restore and one-field corruptions",
+      "question": "Can the representation be replayed and tampering detected?",
+      "result": "supported_on_fixture",
+      "threat": "Stale state, modified pixels or changed policy"
+    }
+  },
+  "limitations": [
+    "single_static_path",
+    "synthetic_anatomy",
+    "no_patient_validation",
+    "no_prediction"
+  ],
+  "schema_version": "1.0",
+  "scope": "synthetic_only",
+  "validated_events": null
+}

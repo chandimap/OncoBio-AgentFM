@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oncobio-agentfm:imaging-feasibility:1.0",
+  "title": "Aggregate CT and PET feasibility observations",
+  "description": "A report for two specific convenience probes. Global hashes cover code, configuration and the source inventory lock only. No per-image fields or free text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "scope", "source_lock", "config", "code", "selection", "pixel_provenance", "reference", "geometry_tolerance_mm", "clinical_evidence_admission", "clinical_validation", "eligible_patients", "validated_events", "limitations", "CT", "PT", "instances", "stacks_examined", "stacks_accepted"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "scope": {"const": "real_imaging_technical_feasibility"},
+    "source_lock": {"$ref": "#/$defs/digest"},
+    "config": {"$ref": "#/$defs/digest"},
+    "code": {"$ref": "#/$defs/digest"},
+    "selection": {"const": "separate_convenience_stacks_no_pair_asserted"},
+    "pixel_provenance": {"const": "inventory_and_transfer_manifest_checked_no_historical_pixel_lock"},
+    "reference": {
+      "const": "signed_native_samples_float64_linear_rescale_per_plane_factor_one"
+    },
+    "geometry_tolerance_mm": {"const": 0.001},
+    "clinical_evidence_admission": {"const": "not_assessed"},
+    "clinical_validation": {"const": "not_performed"},
+    "eligible_patients": {"const": null},
+    "validated_events": {"const": null},
+    "limitations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["representativeness", "shared_metadata_parser", "scanner_calibration", "anatomical_alignment", "tumor_masks", "real_suvbw"],
+      "properties": {
+        "representativeness": {"const": "unknown"},
+        "shared_metadata_parser": {"const": true},
+        "scanner_calibration": {"const": "not_assessed"},
+        "anatomical_alignment": {"const": "not_assessed"},
+        "tumor_masks": {"const": "not_assessed"},
+        "real_suvbw": {"const": "not_computed"}
+      }
+    },
+    "CT": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stacks_examined", "instances", "stacks_accepted", "first_rejection", "geometry_mm", "plane_conversion"],
+      "properties": {
+        "stacks_examined": {"const": 1},
+        "instances": {"type": "integer", "minimum": 1},
+        "stacks_accepted": {"const": 0},
+        "first_rejection": {"const": "spacing_conflict"},
+        "geometry_mm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gap_min", "gap_mean", "gap_max", "max_increment_residual", "max_position_residual", "spacing_between_slices", "absolute_spacing_disagreement"],
+          "properties": {
+            "gap_min": {"type": "number", "exclusiveMinimum": 0},
+            "gap_mean": {"type": "number", "exclusiveMinimum": 0},
+            "gap_max": {"type": "number", "exclusiveMinimum": 0},
+            "max_increment_residual": {"type": "number", "minimum": 0},
+            "max_position_residual": {"type": "number", "minimum": 0},
+            "spacing_between_slices": {"type": "number", "exclusiveMinimum": 0},
+            "absolute_spacing_disagreement": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "plane_conversion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "distinct_slopes", "pixels", "valid_pixels", "validity_masks_match", "max_abs_error_vs_float64", "mismatches_after_float32_rounding"],
+          "properties": {
+            "unit": {"const": "HU"},
+            "distinct_slopes": {"type": "integer", "minimum": 1},
+            "pixels": {"type": "integer", "minimum": 1},
+            "valid_pixels": {"type": "integer", "minimum": 1},
+            "validity_masks_match": {"const": true},
+            "max_abs_error_vs_float64": {"type": "number", "minimum": 0},
+            "mismatches_after_float32_rounding": {"const": 0}
+          }
+        }
+      }
+    },
+    "PT": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stacks_examined", "instances", "stacks_accepted", "first_rejection", "geometry_mm", "plane_conversion", "utc_offset_present", "suv_mapping_attempted"],
+      "properties": {
+        "stacks_examined": {"const": 1},
+        "instances": {"type": "integer", "minimum": 1},
+        "stacks_accepted": {"const": 0},
+        "first_rejection": {"const": "irregular_grid"},
+        "geometry_mm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["gap_min", "gap_mean", "gap_max", "max_increment_residual", "max_position_residual", "spacing_between_slices", "absolute_spacing_disagreement"],
+          "properties": {
+            "gap_min": {"type": "number", "exclusiveMinimum": 0},
+            "gap_mean": {"type": "number", "exclusiveMinimum": 0},
+            "gap_max": {"type": "number", "exclusiveMinimum": 0},
+            "max_increment_residual": {"type": "number", "minimum": 0},
+            "max_position_residual": {"type": "number", "minimum": 0},
+            "spacing_between_slices": {"const": null},
+            "absolute_spacing_disagreement": {"const": null}
+          }
+        },
+        "plane_conversion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "distinct_slopes", "pixels", "valid_pixels", "validity_masks_match", "max_abs_error_vs_float64", "mismatches_after_float32_rounding"],
+          "properties": {
+            "unit": {"const": "Bq/mL"},
+            "distinct_slopes": {"type": "integer", "minimum": 1},
+            "pixels": {"type": "integer", "minimum": 1},
+            "valid_pixels": {"type": "integer", "minimum": 1},
+            "validity_masks_match": {"const": true},
+            "max_abs_error_vs_float64": {"type": "number", "minimum": 0},
+            "mismatches_after_float32_rounding": {"const": 0}
+          }
+        },
+        "utc_offset_present": {"const": false},
+        "suv_mapping_attempted": {"const": false}
+      }
+    },
+    "instances": {"type": "integer", "minimum": 1},
+    "stacks_examined": {"const": 2},
+    "stacks_accepted": {"const": 0}
+  },
+  "$defs": {"digest": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64}}
+}

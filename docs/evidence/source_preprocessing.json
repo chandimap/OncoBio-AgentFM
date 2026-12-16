@@ -1,0 +1,72 @@
+{
+  "code": "01aebd0afa1f91bd119c3035aed907e62bc95cfab2ea03b48aec32f4e8b382f8",
+  "config": "8d0b7ff483d6f008e716d8cfcde0b736b9160fdbf92528a0d4b7fdd34cb6e57d",
+  "eligible_patients": null,
+  "images": {
+    "CT": {
+      "admissible_volumes": null,
+      "multiple_candidates": 201,
+      "patients": 211,
+      "series": 727
+    },
+    "PT": {
+      "admissible_volumes": null,
+      "multiple_candidates": 148,
+      "patients": 201,
+      "series": 480
+    }
+  },
+  "projection_support": {
+    "by_partition": {
+      "test": {
+        "columns": 22,
+        "missing_retained_cells": 150,
+        "withheld": 22
+      },
+      "validation": {
+        "columns": 21,
+        "missing_retained_cells": 87,
+        "withheld": 20
+      }
+    },
+    "held_out_columns": 43,
+    "held_out_missing_cells": 237,
+    "held_out_withheld": 42,
+    "retained_genes": 5471,
+    "scope": "technical_only",
+    "training_columns": 87,
+    "training_decisions": {
+      "constant_training": 0,
+      "missing_training": 16655,
+      "retained": 5471
+    },
+    "training_rank": 86
+  },
+  "rna": {
+    "annotation_release": null,
+    "assay": "RNA-Seq",
+    "cells": {
+      "negative": 0,
+      "noninteger": 1683057,
+      "numeric_zero": 0,
+      "observed": 1683667
+    },
+    "clinical_release_count": null,
+    "columns": 130,
+    "deposited_scale": "unresolved",
+    "gene_rows": {
+      "all_missing": 2784,
+      "complete": 5268,
+      "partial": 14074
+    },
+    "metadata": "hg19 TopHat2 Cufflinks",
+    "missing": 1192713,
+    "rows": 22126,
+    "samples": 130
+  },
+  "schema_version": "1.0",
+  "scope": "locked_source_aggregate",
+  "source_lock": "a09edd47ed556adf46a8340ecf65363bb0b81772b4e213f926c210d0b86142ca",
+  "source_patients": 211,
+  "validated_events": null
+}
