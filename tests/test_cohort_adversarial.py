@@ -1,4 +1,4 @@
-"""Independent fixtures and adversarial clinical/provenance oracles for Commit 04."""
+"""Independent fixtures and adversarial tests for NSCLC cohort linkage and clinical safeguards."""
 
 import csv
 import gzip
