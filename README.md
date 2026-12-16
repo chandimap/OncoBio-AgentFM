@@ -44,12 +44,21 @@ adjudication is required before constructing these records. The repository inclu
 software tests; it reports no cohort performance or clinical validation. Baseline evidence can
 be scored without a known outcome; survival follow-up is joined only for model fitting.
 
+The [preprocessing validity study](docs/preprocessing.md) binds clinical and molecular
+transforms to the original training split and tests CT, mask and PET measurements
+on controlled phantoms. The [locked expression audit](docs/evidence/source_preprocessing.json)
+finds that 42 of 43 held-out columns lack at least one of the 5,471 genes retained
+by the training-only filter. Under the fixed no-imputation rule, those projections
+are withheld. This descriptive coverage result does not establish molecular
+availability at a clinical landmark or predictive performance.
+
 ## Runtime
 
 - Python 3.13.15
 - PyTorch 2.14.0
 - MONAI 1.6.0
 - NumPy 2.5.3
+- pydicom 3.0.2 for native DICOM decoding
 
 ## Safety Boundary
 

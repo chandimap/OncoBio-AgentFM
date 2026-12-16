@@ -1,0 +1,751 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oncobio-agentfm:representation:1.0",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "privacy",
+    "patient",
+    "partition",
+    "scope",
+    "synthetic",
+    "projection",
+    "snapshot",
+    "review",
+    "image_review",
+    "state",
+    "protocol",
+    "code",
+    "config",
+    "runtime",
+    "slots",
+    "downstream"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "privacy": {
+      "const": "PRIVATE_DO_NOT_COMMIT"
+    },
+    "patient": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partition": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "scope": {
+      "enum": [
+        "technical",
+        "pretreatment",
+        "postoperative_day_30"
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "projection": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "review": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "image_review": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "protocol": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "config": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "python",
+        "torch",
+        "numpy",
+        "monai",
+        "pydicom",
+        "os",
+        "device"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "python": {
+          "type": "string",
+          "minLength": 1
+        },
+        "torch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "numpy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "monai": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pydicom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "required": [
+        "ct",
+        "pet",
+        "clinical",
+        "rna"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ct": {
+          "$ref": "#/$defs/slot",
+          "if": {
+            "properties": {
+              "built": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lineage": {
+                "required": [
+                  "axes",
+                  "units",
+                  "dtype",
+                  "shape",
+                  "affine_ras_mm",
+                  "spacing_mm"
+                ],
+                "properties": {
+                  "axes": {
+                    "const": [
+                      "channel",
+                      "column",
+                      "row",
+                      "slice"
+                    ]
+                  },
+                  "units": {
+                    "const": "HU"
+                  },
+                  "dtype": {
+                    "const": "torch.float32"
+                  },
+                  "shape": {
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "prefixItems": [
+                      {
+                        "const": 1
+                      }
+                    ]
+                  },
+                  "affine_ras_mm": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "spacing_mm": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pet": {
+          "$ref": "#/$defs/slot",
+          "if": {
+            "properties": {
+              "built": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lineage": {
+                "required": [
+                  "axes",
+                  "units",
+                  "dtype",
+                  "shape",
+                  "affine_ras_mm",
+                  "spacing_mm",
+                  "assessment_sha256",
+                  "anatomical_alignment"
+                ],
+                "properties": {
+                  "axes": {
+                    "const": [
+                      "channel",
+                      "column",
+                      "row",
+                      "slice"
+                    ]
+                  },
+                  "units": {
+                    "const": "SUVbw_g_ml"
+                  },
+                  "dtype": {
+                    "const": "torch.float32"
+                  },
+                  "shape": {
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "prefixItems": [
+                      {
+                        "const": 1
+                      }
+                    ]
+                  },
+                  "affine_ras_mm": {
+                    "type": "array",
+                    "minItems": 4,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "spacing_mm": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "assessment_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "anatomical_alignment": {
+                    "const": "reviewed_assertion"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "clinical": {
+          "$ref": "#/$defs/slot",
+          "if": {
+            "properties": {
+              "built": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lineage": {
+                "required": [
+                  "axes",
+                  "units",
+                  "dtype",
+                  "shape",
+                  "names"
+                ],
+                "properties": {
+                  "axes": {
+                    "const": [
+                      "feature"
+                    ]
+                  },
+                  "units": {
+                    "const": "decades_and_indicators"
+                  },
+                  "dtype": {
+                    "const": "torch.float64"
+                  },
+                  "shape": {
+                    "const": [
+                      12
+                    ]
+                  },
+                  "names": {
+                    "type": "array",
+                    "minItems": 12,
+                    "maxItems": 12,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rna": {
+          "$ref": "#/$defs/slot",
+          "if": {
+            "properties": {
+              "built": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lineage": {
+                "required": [
+                  "axes",
+                  "units",
+                  "dtype",
+                  "shape",
+                  "names"
+                ],
+                "properties": {
+                  "axes": {
+                    "const": [
+                      "feature"
+                    ]
+                  },
+                  "units": {
+                    "const": "centered_deposited_scale"
+                  },
+                  "dtype": {
+                    "const": "torch.float64"
+                  },
+                  "shape": {
+                    "const": [
+                      1
+                    ]
+                  },
+                  "names": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "downstream": {
+      "const": "not_assessed"
+    }
+  },
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "required": [
+        "source_present",
+        "admission",
+        "technical",
+        "built",
+        "qc",
+        "source_ref",
+        "lineage"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_present": {
+          "type": "boolean"
+        },
+        "admission": {
+          "enum": [
+            "eligible_evidence",
+            "missing",
+            "prohibited",
+            "technical_only"
+          ]
+        },
+        "technical": {
+          "enum": [
+            "usable",
+            "unassessed",
+            "withheld"
+          ]
+        },
+        "built": {
+          "type": "boolean"
+        },
+        "qc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lineage": {
+          "type": "object"
+        },
+        "mask_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "built": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mask_order"
+            ],
+            "properties": {
+              "admission": {
+                "enum": [
+                  "eligible_evidence",
+                  "technical_only"
+                ]
+              },
+              "source_present": {
+                "const": true
+              },
+              "technical": {
+                "const": "usable"
+              },
+              "qc": {
+                "const": "pass"
+              },
+              "source_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lineage": {
+                "type": "object",
+                "required": [
+                  "axes",
+                  "dtype",
+                  "shape",
+                  "units",
+                  "tensor_sha256",
+                  "mask_sha256"
+                ],
+                "properties": {
+                  "tensor_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "mask_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "shape": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "units": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "dtype": {
+                    "enum": [
+                      "torch.float64",
+                      "torch.float32"
+                    ]
+                  }
+                },
+                "oneOf": [
+                  {
+                    "required": [
+                      "names",
+                      "state_sha256"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "affine_ras_mm",
+                      "spacing_mm",
+                      "volume_sha256",
+                      "instances"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "technical": {
+                "enum": [
+                  "unassessed",
+                  "withheld"
+                ]
+              },
+              "lineage": {
+                "const": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "title": "Private representation provenance and construction status",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "technical"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "protocol": {
+            "const": null
+          },
+          "review": {
+            "const": null
+          },
+          "image_review": {
+            "const": null
+          },
+          "slots": {
+            "additionalProperties": {
+              "properties": {
+                "admission": {
+                  "const": "technical_only"
+                }
+              }
+            },
+            "properties": {
+              "clinical": {
+                "properties": {
+                  "built": {
+                    "const": false
+                  },
+                  "admission": {
+                    "const": "technical_only"
+                  }
+                }
+              },
+              "ct": {
+                "properties": {
+                  "built": {
+                    "const": false
+                  },
+                  "admission": {
+                    "const": "technical_only"
+                  }
+                }
+              },
+              "pet": {
+                "properties": {
+                  "built": {
+                    "const": false
+                  },
+                  "admission": {
+                    "const": "technical_only"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "review": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "image_review": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "slots": {
+            "properties": {
+              "ct": {
+                "properties": {
+                  "built": {
+                    "const": true
+                  },
+                  "admission": {
+                    "const": "eligible_evidence"
+                  }
+                }
+              },
+              "clinical": {
+                "properties": {
+                  "built": {
+                    "const": true
+                  },
+                  "admission": {
+                    "const": "eligible_evidence"
+                  }
+                }
+              }
+            },
+            "additionalProperties": {
+              "properties": {
+                "admission": {
+                  "enum": [
+                    "eligible_evidence",
+                    "prohibited",
+                    "missing"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "pretreatment"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "slots": {
+            "properties": {
+              "rna": {
+                "properties": {
+                  "admission": {
+                    "const": "prohibited"
+                  },
+                  "built": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "postoperative_day_30"
+          },
+          "synthetic": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "slots": {
+            "properties": {
+              "rna": {
+                "properties": {
+                  "built": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

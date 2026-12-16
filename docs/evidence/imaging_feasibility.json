@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "scope": "real_imaging_technical_feasibility",
+  "source_lock": "a09edd47ed556adf46a8340ecf65363bb0b81772b4e213f926c210d0b86142ca",
+  "config": "8d0b7ff483d6f008e716d8cfcde0b736b9160fdbf92528a0d4b7fdd34cb6e57d",
+  "code": "01aebd0afa1f91bd119c3035aed907e62bc95cfab2ea03b48aec32f4e8b382f8",
+  "selection": "separate_convenience_stacks_no_pair_asserted",
+  "pixel_provenance": "inventory_and_transfer_manifest_checked_no_historical_pixel_lock",
+  "reference": "signed_native_samples_float64_linear_rescale_per_plane_factor_one",
+  "geometry_tolerance_mm": 0.001,
+  "clinical_evidence_admission": "not_assessed",
+  "clinical_validation": "not_performed",
+  "eligible_patients": null,
+  "validated_events": null,
+  "limitations": {
+    "representativeness": "unknown",
+    "shared_metadata_parser": true,
+    "scanner_calibration": "not_assessed",
+    "anatomical_alignment": "not_assessed",
+    "tumor_masks": "not_assessed",
+    "real_suvbw": "not_computed"
+  },
+  "CT": {
+    "stacks_examined": 1,
+    "instances": 242,
+    "stacks_accepted": 0,
+    "first_rejection": "spacing_conflict",
+    "geometry_mm": {
+      "gap_min": 1.25,
+      "gap_mean": 1.25,
+      "gap_max": 1.25,
+      "max_increment_residual": 0.0,
+      "max_position_residual": 0.0,
+      "spacing_between_slices": 5.0,
+      "absolute_spacing_disagreement": 3.75
+    },
+    "plane_conversion": {
+      "unit": "HU",
+      "distinct_slopes": 1,
+      "pixels": 63438848,
+      "valid_pixels": 63438848,
+      "validity_masks_match": true,
+      "max_abs_error_vs_float64": 0.0,
+      "mismatches_after_float32_rounding": 0
+    }
+  },
+  "PT": {
+    "stacks_examined": 1,
+    "instances": 257,
+    "stacks_accepted": 0,
+    "first_rejection": "irregular_grid",
+    "geometry_mm": {
+      "gap_min": 3.22998046875,
+      "gap_mean": 3.26999992504713,
+      "gap_max": 3.3299865722599975,
+      "max_increment_residual": 0.059986647212867616,
+      "max_position_residual": 0.04003753140784738,
+      "spacing_between_slices": null,
+      "absolute_spacing_disagreement": null
+    },
+    "plane_conversion": {
+      "unit": "Bq/mL",
+      "distinct_slopes": 257,
+      "pixels": 4210688,
+      "valid_pixels": 4210688,
+      "validity_masks_match": true,
+      "max_abs_error_vs_float64": 0.01560000004246831,
+      "mismatches_after_float32_rounding": 0
+    },
+    "utc_offset_present": false,
+    "suv_mapping_attempted": false
+  },
+  "instances": 499,
+  "stacks_examined": 2,
+  "stacks_accepted": 0
+}

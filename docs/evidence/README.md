@@ -69,3 +69,18 @@ selection summaries are descriptive; AMC has no complete-source comparison group
 The missing-date count is explicitly missing **SeriesDate**, not missing AcquisitionDate.
 The synthetic cohort snapshot now includes 25 probes, including citation resolution,
 immutable source inventory, coordinate stability and explicit paired-CT/RNA source checks.
+
+## Preprocessing evidence
+
+| Evidence level | Files and interpretation |
+|---|---|
+| Synthetic correctness | [A–H report](preprocessing.json) and [PET profile](pet_profile.svg). All 81 comparisons use invented values, known geometry or expected rejection codes. |
+| Real imaging feasibility | [CT and PET aggregate](imaging_feasibility.json) and [schema](../../schemas/imaging_feasibility.schema.json). One CT stack (242 instances) failed `spacing_conflict`. One PET stack (257 instances) failed `irregular_grid`. Both plane conversions matched independently rounded values. PET was examined in Bq/mL only. Neither stack was accepted. |
+| Clinical evidence admission | Requires independent, time-specific source review under the [prognostic protocol](../research_protocol.md). Technical evidence and source presence alone cannot admit predictors. Eligibility and event counts remain unknown. |
+| Clinical validation | No outcome evaluation, clinical performance, deployment safety or utility was assessed. |
+
+The separate [four-source audit](source_preprocessing.json) records metadata and technical RNA support on the deposited scale. The training-only filter retained 5,471 genes. **42/43 held-out projections were withheld**, comprising 20/21 validation and 22/22 test. The split, filter, test population and no-imputation rule are unchanged.
+
+The source lock covers the original four files. The two convenience stacks were checked against the series inventory and transfer manifests. They have no historical pixel lock or asserted pairing. Zero accepted stacks in this probe cannot determine the cohort-wide volume count. A null count denotes an unresolved quantity. An absent PET spacing tag and its uncomputable disagreement are also null.
+
+Run `python -m pytest tests/test_imaging_feasibility.py` from the repository root to check the released aggregate and its scope. CI exercises offline checks only. It neither retrieves original images nor repeats real-source measurements. The [methods and reproduction notes](../preprocessing.md) explain the fixed thresholds, attribution and separate synthetic and source commands.

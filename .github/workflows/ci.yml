@@ -58,6 +58,14 @@ jobs:
       - name: Test
         run: python -m pytest
 
+      - name: Verify synthetic preprocessing and schema checks
+        run: |
+          python -c "import pydicom, jsonschema, oncobio_agentfm.preprocessing"
+          python -c "from importlib.metadata import version; import sys; sys.exit(version('pydicom') != '3.0.2' or version('jsonschema') != '4.26.0')"
+          python -m oncobio_agentfm.preprocessing.validation --check docs/evidence/preprocessing.json
+          python -m oncobio_agentfm.preprocessing.validation --output-dir outputs/preprocessing-ci
+          python -m oncobio_agentfm.preprocessing.validation --check outputs/preprocessing-ci/preprocessing.json
+
       - name: Verify reviewed temporal protocol evidence
         run: python -m oncobio_agentfm.protocol_validation --check-report docs/evidence/temporal_validation.json
 

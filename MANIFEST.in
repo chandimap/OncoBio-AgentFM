@@ -14,3 +14,9 @@ include docs/evidence/source_flow.md
 include docs/evidence/cohort_validation.json
 recursive-include tools *.py
 include docs/evidence/source_reproduction.json
+recursive-include configs/preprocessing *.json
+include docs/preprocessing.md
+include docs/evidence/preprocessing.json
+include docs/evidence/pet_profile.svg
+include docs/evidence/source_preprocessing.json
+include docs/evidence/imaging_feasibility.json

@@ -13,12 +13,14 @@ license = "LicenseRef-OncoBio-AgentFM-Research-Evaluation-1.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = [
   "monai==1.6.0",
+  "pydicom==3.0.2",
   "numpy==2.5.3",
   "torch==2.14.0",
 ]
 
 [project.optional-dependencies]
 dev = [
+  "jsonschema==4.26.0",
   "pytest==9.1.1",
   "ruff==0.16.6",
 ]
